@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    # Published on this computer only. The app has no sign-in, so keep the 127.0.0.1.
+    ports: ["127.0.0.1:4501:4501"]
+    environment:
+      MODELASSAY_LMSTUDIO_URL: http://host.docker.internal:1234/v1
+      MODELASSAY_OLLAMA_URL: http://host.docker.internal:11434/v1
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["results:/data"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  results:

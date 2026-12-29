@@ -1,0 +1,11 @@
+*
+!src
+!web
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+**/node_modules
+**/__pycache__
+web/test-results
+src/modelassay/static

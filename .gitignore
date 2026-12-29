@@ -1,0 +1,34 @@
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data
+*.db
+*.db-*
+data/
+
+# But keep the files that ship with the package
+!src/modelassay/data/
+
+# Private planning notes and assistant instructions
+.private/
+AGENTS.md
+CLAUDE.md
+.claude/
+
+# Build output
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+dist/
+node_modules/
+src/modelassay/static/
+playwright-report/
+test-results/
+*.private.mjs
