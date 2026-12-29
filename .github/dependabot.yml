@@ -15,3 +15,7 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: monthly }
+    # Stay on the Node long-term version and the newest Python version the tests cover.
+    ignore:
+      - { dependency-name: node, update-types: ["version-update:semver-major"] }
+      - { dependency-name: python, update-types: ["version-update:semver-minor"] }
